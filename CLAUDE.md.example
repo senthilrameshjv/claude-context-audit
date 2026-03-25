@@ -1,0 +1,13 @@
+## Context Map
+### Core Logic
+- `src/main.ts`          # Entry point and initialization
+- `src/api/`             # All REST/GraphQL endpoints
+- `workflows/`           # n8n/Automation JSON logic
+
+### State & Config
+- `.env.example`         # Required environment variables
+- `package.json`         # Dependency source of truth
+
+### AI Sentinel (Meta)
+- `.claude/skills/`      # Custom commands (/sentinel, /watch)
+- `.claude/sentinel/`    # Logic for context auditing

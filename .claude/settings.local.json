@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /c/Senthil/Projects/claude-context-audit log --oneline)",
+      "Bash(bash .claude/sentinel/scanner.sh)",
+      "Bash(xargs wc:*)",
+      "Bash(bash -x .claude/sentinel/scanner.sh)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(bash -c 'set -euo pipefail; find . -not -path \"\"*/.*\"\" -not -path \"\"./node_modules/*\"\" -type f \\\\\\( -name \"\"*.ts\"\" -o -name \"\"*.js\"\" -o -name \"\"*.json\"\" -o -name \"\"*.md\"\" \\\\\\) | head -10')",
+      "Bash(echo \"grep exit: $?\")"
+    ]
+  }
+}
