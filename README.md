@@ -79,3 +79,19 @@ Use these built-in Claude Code commands alongside Sentinel to stay lean:
 ### 💡 Pro-Tip
 Add the injection command as a shell alias in your `.zshrc` or `.bashrc` for instant deployment:
 `alias sentinel-inject='curl -L https://github.com/senthilrameshjv/claude-context-audit/archive/main.tar.gz | tar -xz --strip-components=1 "claude-context-audit-main/.claude"'`
+
+---
+
+## Codex Support
+
+This repository also includes a Codex-native setup for ChatGPT Codex.
+
+- Use `AGENTS.md` at the repository root for Codex repository instructions.
+- Use `.agents/skills/` for repo-local Codex skills.
+- Use `.agents/sentinel/scanner.sh` on macOS/Linux.
+- Use `.agents/sentinel/scanner.ps1` on Windows.
+
+The Claude and Codex integrations are additive and coexist in the same repo:
+
+- Claude uses `CLAUDE.md` and `.claude/...`
+- Codex uses `AGENTS.md` and `.agents/...`
