@@ -19,10 +19,10 @@ done
 # We look for files > 1KB or > 50 lines that aren't in the Map
 find . -not -path '*/.*' -not -path './node_modules/*' -type f \( -name "*.ts" -o -name "*.js" -o -name "*.json" -o -name "*.md" \) | while read -r file; do
     
-    # Estimate Token Weight (approx 4 chars per token for Sonnet)
-    FILE_SIZE=$(stat -c%s "$file")
+    # Use wc for byte counts so this works in both macOS/BSD and GNU environments.
+    FILE_SIZE=$(wc -c < "$file" | tr -d '[:space:]')
     TOKEN_EST=$((FILE_SIZE / 4))
-    LINE_COUNT=$(wc -l < "$file")
+    LINE_COUNT=$(wc -l < "$file" | tr -d '[:space:]')
     
     CLEAN_PATH="${file#./}"
     

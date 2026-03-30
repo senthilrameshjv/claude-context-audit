@@ -19,17 +19,6 @@ set -euo pipefail
 CLAUDE_MD="CLAUDE.md"
 TOP_N=5
 
-# Find top N largest files, excluding .git and node_modules
-TOP_FILES=$(find . \
-  -not -path './.git/*' \
-  -not -path './node_modules/*' \
-  -not -path './.claude/*' \
-  -type f \
-  -printf '%s\t%p\n' 2>/dev/null \
-  | sort -rn \
-  | head -n "$TOP_N" \
-  | awk '{print $2}')
-
 if [ ! -f "$CLAUDE_MD" ]; then
   echo "ERROR: $CLAUDE_MD not found."
   exit 1
@@ -50,7 +39,21 @@ while IFS= read -r file; do
     echo "  CONTEXT DEBT  $clean"
     DEBT_COUNT=$((DEBT_COUNT + 1))
   fi
-done <<< "$TOP_FILES"
+done < <(
+  find . \
+    -not -path './.git/*' \
+    -not -path './node_modules/*' \
+    -not -path './.claude/*' \
+    -type f \
+    -print0 \
+    | while IFS= read -r -d '' file; do
+        size=$(wc -c < "$file" | tr -d '[:space:]')
+        printf '%s\t%s\n' "$size" "$file"
+      done \
+    | sort -rn \
+    | head -n "$TOP_N" \
+    | cut -f2-
+)
 
 echo ""
 if [ "$DEBT_COUNT" -eq 0 ]; then

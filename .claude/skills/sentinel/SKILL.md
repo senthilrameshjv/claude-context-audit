@@ -9,7 +9,9 @@ An advanced, stateful health monitor that audits "Token Weight," identifies "Gho
 
 ## Instructions
 
-1. **Execute Engine:** Run `.claude/sentinel/scanner.sh`.
+1. **Execute Engine:**
+   - On macOS/Linux, run `bash .claude/sentinel/scanner.sh`.
+   - On Windows, run `powershell -ExecutionPolicy Bypass -File .claude/sentinel/scanner.ps1`.
 2. **Analyze Output:**
    - **GHOST_CHECK:** Identify any files listed in `CLAUDE.md` that no longer exist (Dead Links).
    - **SIGNAL:DEBT:** Note any files with high "Token Weight" (large files) that are missing from the `## Context Map`.

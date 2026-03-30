@@ -7,7 +7,10 @@
       "Bash(bash -x .claude/sentinel/scanner.sh)",
       "Bash(echo \"exit: $?\")",
       "Bash(bash -c 'set -euo pipefail; find . -not -path \"\"*/.*\"\" -not -path \"\"./node_modules/*\"\" -type f \\\\\\( -name \"\"*.ts\"\" -o -name \"\"*.js\"\" -o -name \"\"*.json\"\" -o -name \"\"*.md\"\" \\\\\\) | head -10')",
-      "Bash(echo \"grep exit: $?\")"
+      "Bash(bash -c 'set -euo pipefail; bash .claude/sentinel/scanner.sh | grep \"\"FILE:\"\"')",
+      "Bash(echo \"grep exit: $?\")",
+      "Read(.claude/sentinel/scanner.ps1)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .claude/sentinel/scanner.ps1)"
     ]
   }
 }
