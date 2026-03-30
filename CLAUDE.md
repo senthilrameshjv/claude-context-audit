@@ -31,3 +31,4 @@ bun run typecheck    # Type-check without emitting
 - workflows/            # n8n workflow JSON exports and logic
 - agents/               # System prompts and AI persona definitions
 - combined.log          # Primary application health log
+
