@@ -29,12 +29,7 @@ Why this is the recommended default:
 Run this from the root of a new project:
 
 ```bash
-curl -L https://github.com/senthilrameshjv/claude-context-audit/archive/main.tar.gz | tar -xz --strip-components=1 \
-  "claude-context-audit-main/.claude" \
-  "claude-context-audit-main/.agents" \
-  "claude-context-audit-main/.opencode" \
-  "claude-context-audit-main/CLAUDE.md" \
-  "claude-context-audit-main/AGENTS.md"
+curl -fsSL https://raw.githubusercontent.com/senthilrameshjv/claude-context-audit/main/scripts/install-project.sh | bash
 ```
 
 ### Project Install For Windows PowerShell
@@ -42,8 +37,10 @@ curl -L https://github.com/senthilrameshjv/claude-context-audit/archive/main.tar
 Run this from the root of a new project:
 
 ```powershell
-$zip = Join-Path $env:TEMP 'claude-context-audit-main.zip'; Invoke-WebRequest -Uri 'https://github.com/senthilrameshjv/claude-context-audit/archive/refs/heads/main.zip' -OutFile $zip; $extract = Join-Path $env:TEMP 'claude-context-audit-main'; if (Test-Path $extract) { Remove-Item $extract -Recurse -Force }; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; Copy-Item "$extract\claude-context-audit-main\.claude" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\.agents" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\.opencode" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\CLAUDE.md" . -Force; Copy-Item "$extract\claude-context-audit-main\AGENTS.md" . -Force
+irm https://raw.githubusercontent.com/senthilrameshjv/claude-context-audit/main/scripts/install-project.ps1 | iex
 ```
+
+Optional: pass a branch or tag to either installer if you do not want `main`.
 
 ### What You Get
 
