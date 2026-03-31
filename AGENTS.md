@@ -29,12 +29,14 @@ bun run typecheck    # Type-check without emitting
 
 - Repo-local Codex skills live in `.agents/skills/`.
 - The Codex Sentinel engine lives in `.agents/sentinel/`.
+- OpenCode can also load `.agents/skills/` and use `.opencode/commands/` for slash-command wrappers.
 - Use the `sentinel`, `audit`, and `watch` skills when the user asks for repo health, context debt, or log-aware debugging.
 
 ## Context Map
 
 - `.agents/skills/`       # Repo-local Codex skills (sentinel, watch, audit)
 - `.agents/sentinel/`     # Codex Sentinel logic engine and state
+- `.opencode/commands/`   # OpenCode slash-command wrappers for AGENTS-based skills
 - `.claude/skills/`       # Claude Code skills
 - `.claude/sentinel/`     # Claude Sentinel logic engine and state
 - `workflows/`            # n8n workflow JSON exports and logic

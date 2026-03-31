@@ -1,6 +1,10 @@
 ---
 name: audit
 description: Use when the user wants a quick, low-overhead context audit of the largest repository files without running the full sentinel workflow.
+compatibility: opencode, codex
+metadata:
+  memory-file: AGENTS.md
+  platforms: windows, macos, linux
 ---
 
 # Context Audit
@@ -10,54 +14,14 @@ Find the top 5 largest files in the repository and flag any that are missing fro
 ## Instructions
 
 1. Confirm `AGENTS.md` exists. If it does not, report that first.
-2. Run a lightweight size audit.
-   - On macOS/Linux, use:
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-PROJECT_DOC="AGENTS.md"
-TOP_N=5
-DEBT_COUNT=0
-
-echo "=== Context Audit: Top $TOP_N Largest Files ==="
-echo ""
-
-while IFS= read -r file; do
-  clean="${file#./}"
-  if grep -qF "$clean" "$PROJECT_DOC" || grep -qF "$(basename "$clean")" "$PROJECT_DOC"; then
-    echo "  OK            $clean"
-  else
-    echo "  CONTEXT DEBT  $clean"
-    DEBT_COUNT=$((DEBT_COUNT + 1))
-  fi
-done < <(
-  find . \
-    -not -path './.git/*' \
-    -not -path './node_modules/*' \
-    -not -path './.agents/*' \
-    -type f \
-    -print0 \
-    | while IFS= read -r -d '' file; do
-        size=$(wc -c < "$file" | tr -d '[:space:]')
-        printf '%s\t%s\n' "$size" "$file"
-      done \
-    | sort -rn \
-    | head -n "$TOP_N" \
-    | cut -f2-
-)
-
-echo ""
-if [ "$DEBT_COUNT" -eq 0 ]; then
-  echo "No context debt found."
-else
-  echo "$DEBT_COUNT file(s) flagged as Context Debt. Consider documenting them in AGENTS.md."
-fi
-```
-
-   - On Windows, use the same logic with PowerShell equivalents if you cannot use Bash.
-3. Summarize the output.
+2. Run a lightweight size audit with a platform-native workflow.
+   - Prefer OpenCode filesystem tools when available.
+   - If you need shell commands, avoid Bash-only syntax on Windows.
+   - Exclude `.git/`, `node_modules/`, `.agents/`, `.claude/`, `.opencode/`, and other hidden directories unless the user explicitly asks for them.
+3. Classify each of the top 5 files.
+   - Mark `OK` when the file path or basename appears in `AGENTS.md`.
+   - Mark `CONTEXT DEBT` when it is missing from `AGENTS.md`.
+4. Summarize the output.
    - List files that are already documented.
    - List files that are context debt.
    - Suggest concise `AGENTS.md` entries for each flagged file.

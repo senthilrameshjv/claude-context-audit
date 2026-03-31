@@ -1,6 +1,10 @@
 ---
 name: sentinel
 description: Use when the user wants a repository health scan, context debt audit, dead-link check, or guidance about what Codex should load into context first.
+compatibility: opencode, codex
+metadata:
+  memory-file: AGENTS.md
+  platforms: windows, macos, linux
 ---
 
 # Codex Sentinel
@@ -9,9 +13,10 @@ Audit repository context health and report context debt in a format optimized fo
 
 ## Instructions
 
-1. Run the Sentinel engine.
+1. Run the Sentinel engine with the platform-native scanner.
    - On macOS/Linux, run `bash .agents/sentinel/scanner.sh`.
    - On Windows, run `powershell -ExecutionPolicy Bypass -File .agents/sentinel/scanner.ps1`.
+   - Always run from the repository root so paths resolve consistently.
 2. Parse the output.
    - `DEAD_LINK:` means `AGENTS.md` references a path that no longer exists.
    - `SIGNAL:DEBT|...` means a large file is missing from the `## Context Map`.

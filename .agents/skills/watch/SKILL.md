@@ -1,6 +1,10 @@
 ---
 name: watch
 description: Use when the user wants to inspect recent log errors and cross-check whether the failing code is documented in the repository context map.
+compatibility: opencode, codex
+metadata:
+  memory-file: AGENTS.md
+  platforms: windows, macos, linux
 ---
 
 # Sentinel Watcher
@@ -16,8 +20,8 @@ Inspect recent logs and add context-awareness before proposing a fix.
    - Look for `ERROR`, `CRITICAL`, stack traces, or `500` status codes.
 3. Cross-reference Sentinel state.
    - Extract the likely file path from the error.
-   - On macOS/Linux, run `bash .agents/sentinel/scanner.sh | grep "FILE:[extracted_name]"`.
-   - On Windows, run `powershell -ExecutionPolicy Bypass -File .agents/sentinel/scanner.ps1 | Select-String "FILE:[extracted_name]"`.
+   - On macOS/Linux, run `bash .agents/sentinel/scanner.sh` and filter for the extracted filename.
+   - On Windows, run `powershell -ExecutionPolicy Bypass -File .agents/sentinel/scanner.ps1` and filter for the extracted filename.
 4. Report with context.
    - If the file has debt, start with: `Warning: error is in an undocumented file. Context may be stale.`
    - If the file is covered, start with: `Documentation is present for the failing area.`

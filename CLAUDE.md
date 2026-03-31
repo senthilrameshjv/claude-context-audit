@@ -28,7 +28,9 @@ bun run typecheck    # Type-check without emitting
 ## Context Map
 - .claude/skills/       # Custom AI commands (sentinel, watch, audit)
 - .claude/sentinel/     # The Sentinel logic engine and state
+- .agents/skills/       # Shared AGENTS-based skills for OpenCode and Codex
+- .agents/sentinel/     # Shared AGENTS-based scanner scripts
+- .opencode/commands/   # OpenCode slash-command wrappers for shared skills
 - workflows/            # n8n workflow JSON exports and logic
 - agents/               # System prompts and AI persona definitions
 - combined.log          # Primary application health log
-

@@ -8,11 +8,56 @@ In the 2026 "Vibe-Coding" era, **Context is Currency.** Sentinel ensures you don
 
 ## 🚀 One-Command Injection
 
-Inject the Sentinel engine and skills into any new project root without checking out this repo. Run this in your terminal:
+Inject the Claude Sentinel assets into any new project root without checking out this repo. Run this in your terminal:
 
 ```bash
 curl -L https://github.com/senthilrameshjv/claude-context-audit/archive/main.tar.gz | tar -xz --strip-components=1 "claude-context-audit-main/.claude" && echo "✅ Sentinel Injected. Run /reload in Claude Code."
 ```
+
+## Reuse In New Projects
+
+Choose project-level install for this repository's full setup.
+
+Why this is the recommended default:
+
+- The skills depend on project-local `AGENTS.md` and `CLAUDE.md`
+- The scanners are referenced relative to the project root
+- It avoids mixing one project's context map with another project's context map
+
+### Project Install For macOS/Linux
+
+Run this from the root of a new project:
+
+```bash
+curl -L https://github.com/senthilrameshjv/claude-context-audit/archive/main.tar.gz | tar -xz --strip-components=1 \
+  "claude-context-audit-main/.claude" \
+  "claude-context-audit-main/.agents" \
+  "claude-context-audit-main/.opencode" \
+  "claude-context-audit-main/CLAUDE.md" \
+  "claude-context-audit-main/AGENTS.md"
+```
+
+### Project Install For Windows PowerShell
+
+Run this from the root of a new project:
+
+```powershell
+$zip = Join-Path $env:TEMP 'claude-context-audit-main.zip'; Invoke-WebRequest -Uri 'https://github.com/senthilrameshjv/claude-context-audit/archive/refs/heads/main.zip' -OutFile $zip; $extract = Join-Path $env:TEMP 'claude-context-audit-main'; if (Test-Path $extract) { Remove-Item $extract -Recurse -Force }; Expand-Archive -Path $zip -DestinationPath $env:TEMP -Force; Copy-Item "$extract\claude-context-audit-main\.claude" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\.agents" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\.opencode" . -Recurse -Force; Copy-Item "$extract\claude-context-audit-main\CLAUDE.md" . -Force; Copy-Item "$extract\claude-context-audit-main\AGENTS.md" . -Force
+```
+
+### What You Get
+
+- Claude Code skills in `.claude/skills/`
+- Shared OpenCode and Codex skills in `.agents/skills/`
+- Shared scanners in `.agents/sentinel/`
+- OpenCode slash commands in `.opencode/commands/`
+- Starter memory files in `CLAUDE.md` and `AGENTS.md`
+
+After installation:
+
+- In Claude Code, run `/reload`
+- In OpenCode, restart or reopen the project if commands do not appear immediately
+- Update `CLAUDE.md` and `AGENTS.md` to match the new project's actual structure
 
 
 
@@ -82,16 +127,18 @@ Add the injection command as a shell alias in your `.zshrc` or `.bashrc` for ins
 
 ---
 
-## Codex Support
+## OpenCode And Codex Support
 
-This repository also includes a Codex-native setup for ChatGPT Codex.
+This repository also includes an OpenCode-friendly setup built on the same `AGENTS.md` and `.agents/...` foundation used by ChatGPT Codex.
 
-- Use `AGENTS.md` at the repository root for Codex repository instructions.
-- Use `.agents/skills/` for repo-local Codex skills.
+- Use `AGENTS.md` at the repository root for OpenCode and Codex repository instructions.
+- Use `.agents/skills/` for repo-local skills that OpenCode and Codex can both discover.
+- Use `.opencode/commands/` for OpenCode slash-command wrappers such as `/sentinel`, `/audit`, and `/watch`.
 - Use `.agents/sentinel/scanner.sh` on macOS/Linux.
 - Use `.agents/sentinel/scanner.ps1` on Windows.
 
-The Claude and Codex integrations are additive and coexist in the same repo:
+The Claude, OpenCode, and Codex integrations are additive and coexist in the same repo:
 
 - Claude uses `CLAUDE.md` and `.claude/...`
+- OpenCode uses `AGENTS.md`, `.agents/...`, and `.opencode/commands/...`
 - Codex uses `AGENTS.md` and `.agents/...`
